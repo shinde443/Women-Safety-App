@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz History - QuizTech</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html" style="display: flex; align-items: center; gap: 0.5rem; text-decoration: none; color: inherit;">
+                    <i class="fas fa-brain"></i>
+                    <span>QuizTech</span>
+                </a>
+            </div>
+            
+            <div class="nav-search">
+                <input type="text" placeholder="Search history..." id="searchInput">
+                <button type="button"><i class="fas fa-search"></i></button>
+            </div>
+            
+            <div class="nav-menu" id="navMenu">
+                <a href="index.html" class="nav-link">Home</a>
+                <div class="dropdown">
+                    <a href="classroom.html" class="nav-link dropdown-toggle">
+                        Classroom <i class="fas fa-chevron-down"></i>
+                    </a>
+                    <div class="dropdown-menu">
+                        <a href="classroom.html#programming">Programming</a>
+                        <a href="classroom.html#web-dev">Web Development</a>
+                        <a href="classroom.html#database">Database</a>
+                        <a href="classroom.html#algorithms">Algorithms</a>
+                    </div>
+                </div>
+                <a href="login1.html" class="nav-link">Login</a>
+                <a href="register1.html" class="nav-link btn-register">Register</a>
+            </div>
+            
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- History Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="header-content">
+                <h1 class="page-title fade-in-up">Quiz History</h1>
+                <p class="page-subtitle fade-in-up delay-1">Track your progress and review past quiz attempts</p>
+                <div class="header-stats fade-in-up delay-2">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalQuizzes">0</span>
+                        <span class="stat-label">Total Quizzes</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="averageScore">0%</span>
+                        <span class="stat-label">Average Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="bestScore">0%</span>
+                        <span class="stat-label">Best Score</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTime">0m</span>
+                        <span class="stat-label">Total Time</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <div class="filter-group">
+                    <label for="languageFilter">Filter by Language:</label>
+                    <select id="languageFilter" class="filter-select">
+                        <option value="all">All Languages</option>
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Python">Python</option>
+                        <option value="Java">Java</option>
+                        <option value="HTML">HTML</option>
+                        <option value="CSS">CSS</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="dateFilter">Filter by Date:</label>
+                    <select id="dateFilter" class="filter-select">
+                        <option value="all">All Time</option>
+                        <option value="today">Today</option>
+                        <option value="week">This Week</option>
+                        <option value="month">This Month</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="scoreFilter">Filter by Score:</label>
+                    <select id="scoreFilter" class="filter-select">
+                        <option value="all">All Scores</option>
+                        <option value="excellent">90-100%</option>
+                        <option value="good">70-89%</option>
+                        <option value="fair">50-69%</option>
+                        <option value="poor">Below 50%</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-secondary" onclick="clearFilters()">
+                    <i class="fas fa-times"></i>
+                    Clear Filters
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- History Content -->
+    <section class="history-section">
+        <div class="container">
+            <div class="history-grid" id="historyGrid">
+                <!-- History items will be loaded here -->
+            </div>
+            
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon">
+                    <i class="fas fa-history"></i>
+                </div>
+                <h3>No Quiz History Found</h3>
+                <p>Start taking quizzes to see your progress here!</p>
+                <a href="index.html#quizSection" class="btn btn-primary">
+                    <i class="fas fa-play"></i>
+                    Take Your First Quiz
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Performance Chart Section -->
+    <section class="chart-section">
+        <div class="container">
+            <h2 class="section-title">Performance Overview</h2>
+            <div class="chart-container">
+                <canvas id="performanceChart" width="400" height="200"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-brain"></i>
+                        <span>QuizTech</span>
+                    </div>
+                    <p>Open-source online quiz system for developers</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="classroom.html">Classroom</a></li>
+                        <li><a href="register1.html">History</a></li>
+                        <li><a href="login1.html">Login</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="classroom.html#programming">Programming</a></li>
+                        <li><a href="classroom.html#web-dev">Web Development</a></li>
+                        <li><a href="classroom.html#database">Database</a></li>
+                        <li><a href="classroom.html#algorithms">Algorithms</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Report Issue</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 QuizMaster. Open Source Project. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/history.js"></script>
+</body>
+</html>
